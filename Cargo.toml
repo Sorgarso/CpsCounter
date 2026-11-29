@@ -1,0 +1,39 @@
+[package]
+name = "CpsCounter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+egui = "0.35"
+egui-directx11 = "0.13.0"
+egui-winit = { version = "0.35", default-features = false, features = ["links"] }
+winit = "0.30"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging"
+] }
+
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = true
+debug = 0
+
+
+[profile.dev.package."*"]
+opt-level = 3
